@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Salem Hernandez">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <title>Weekly Commission Report</title>
+  </head>
+  <body>
+    <h1>Weekly Commission Report</h1>
+    <hr>
+    <p id="commission"></p>
+        
+    <script>
+        let userName = prompt("What is your name?");
+        let saleAmt = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.");
+        let saleArr = [];
+        let subTotal = 0;
+        let commRate;
+        let commTotal;
+        let total;
+
+        while(typeof saleAmt ==="number" || saleAmt != 'Done'){
+            saleAmt = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.");
+            if(saleAmt === "Done"){
+                continue;
+            }
+            saleArr.push(Number(saleAmt));
+
+
+        }
+        
+        for(let i = 0; i < saleArr.length; i++){
+            subTotal += saleArr[i];
+        }
+
+        if(subTotal >= 1000.00){
+            commRate = .15;
+        }
+        else if(subTotal >= 500.00 && subTotal <= 999.99){
+            commRate = .1;
+        }
+        else if(subTotal >= .01 && subTotal <= 499.99){
+            commRate = .05;
+        }
+        else{
+            commRate = 0;
+        }
+
+        commTotal = subTotal * commRate;
+        total = subTotal + commTotal;
+
+        
+        //Print all information
+        document.getElementById('commission').innerHTML = "Hello " + userName + ", Here is your Weekly Commission Report.<br><br>Your sales total is $" + Number.parseFloat(subTotal).toFixed(2) + ", so your commission rate is " + (commRate * 100) + "%.<br>Your total commission is $" + Number.parseFloat(commTotal).toFixed(2) + ".<br>Your total earnings are $" + Number.parseFloat(total).toFixed(2) + ".";
+
+        console.log(saleArr);
+    </script>
+ </body>
+</html>
